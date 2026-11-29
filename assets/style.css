@@ -276,10 +276,10 @@ p {
 
 .hero-inner {
   display: flex;
-  min-height: clamp(360px, 56svh, 520px);
+  min-height: clamp(180px, 28svh, 260px);
   flex-direction: column;
   justify-content: flex-end;
-  padding-block: 5.5rem 4rem;
+  padding-block: 2.75rem 2rem;
 }
 
 .kicker {
@@ -781,8 +781,8 @@ details.more[open] summary {
   }
 
   .hero-inner {
-    min-height: 340px;
-    padding-block: 4rem 3.25rem;
+    min-height: 170px;
+    padding-block: 2rem 1.6rem;
   }
 
   .hero-canvas {
