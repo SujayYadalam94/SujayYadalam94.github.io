@@ -86,19 +86,17 @@
   }
 
   /* ---------- Hero canvas ---------- */
-  var wanted = new URLSearchParams(window.location.search).get("hero");
-  document.querySelectorAll(".hero").forEach(function (hero) {
-    mountHero(hero, hero.getAttribute("data-hero") || wanted);
-  });
+  var heroEl = document.querySelector(".hero");
+  if (heroEl) mountHero(heroEl);
 
-  function mountHero(hero, kind) {
+  function mountHero(hero) {
     var canvas = hero.querySelector(".hero-canvas");
     if (!canvas || !canvas.getContext) return;
 
     var ctx = canvas.getContext("2d");
     var W = 0;
     var H = 0;
-    var colour = { ramp: [], base: "", line: "", label: "" };
+    var colour = { ramp: [], base: "" };
     var pointer = null;
     var RAMP = 32;
 
@@ -125,8 +123,6 @@
         colour.ramp.push("rgba(" + c.join(",") + "," + (0.1 + 0.68 * t).toFixed(3) + ")");
       }
       colour.base = "rgba(" + ink + ",0.05)";
-      colour.line = "rgba(" + ink + ",0.16)";
-      colour.label = "rgba(" + ink + ",0.5)";
     }
 
     function shade(h) {
@@ -137,7 +133,7 @@
       return (Math.random() + Math.random() + Math.random() - 1.5) * 1.15;
     }
 
-    /* Variant 1: memory pages heating and cooling under simulated workloads. */
+    /* Memory pages heating and cooling under simulated workloads. */
     function heatmapScene() {
       var STEP = 17;
       var CELL = 13;
@@ -235,123 +231,10 @@
         }
       }
 
-      return { init: init, step: step, draw: draw, caption: "Fig. 1 · page accesses" };
+      return { init: init, step: step, draw: draw };
     }
 
-    /* Variant 2: pages drifting along memory tiers, promoted when hot and demoted when cold. */
-    function tiersScene() {
-      var TIERS = [
-        { name: "CACHE", at: 0.2, share: 0.07, speed: 2.3 },
-        { name: "DRAM", at: 0.4, share: 0.19, speed: 1.4 },
-        { name: "CXL", at: 0.6, share: 0.3, speed: 0.85 },
-        { name: "SSD", at: 0.8, share: 0.44, speed: 0.4 },
-      ];
-      var dots, counts, total;
-
-      function bandY(t) {
-        return Math.round(H * TIERS[t].at) + 0.5;
-      }
-
-      function init() {
-        total = Math.max(30, Math.round(W / 15));
-        dots = [];
-        counts = [0, 0, 0, 0];
-        for (var t = 0; t < TIERS.length; t++) {
-          var n = Math.max(2, Math.round(total * TIERS[t].share));
-          for (var i = 0; i < n; i++) {
-            dots.push({
-              tier: t,
-              x: Math.random() * W,
-              y: bandY(t),
-              from: bandY(t),
-              heat: Math.random() * (1 - t * 0.28),
-              pace: 0.75 + Math.random() * 0.5,
-            });
-            counts[t]++;
-          }
-        }
-      }
-
-      function move(d, to) {
-        counts[d.tier]--;
-        counts[to]++;
-        d.from = d.y;
-        d.tier = to;
-      }
-
-      function step() {
-        for (var i = 0; i < dots.length; i++) {
-          var d = dots[i];
-          var target = bandY(d.tier);
-          d.x += TIERS[d.tier].speed * d.pace;
-          if (d.x > W + 8) d.x = -8;
-          d.y += (target - d.y) * 0.075;
-          d.heat *= 0.994;
-
-          if (Math.random() < 0.0022) d.heat = 1;
-          if (pointer) {
-            var dx = d.x - pointer.x;
-            var dy = d.y - pointer.y;
-            if (dx * dx + dy * dy < 4200) d.heat = 1;
-          }
-
-          if (Math.abs(target - d.y) > 1.5) continue;
-          var cap = total * TIERS[d.tier].share;
-          if (d.tier > 0 && d.heat > 0.72 && Math.random() < 0.035) {
-            if (counts[d.tier - 1] < total * TIERS[d.tier - 1].share * 1.5) move(d, d.tier - 1);
-          } else if (
-            d.tier < TIERS.length - 1 &&
-            d.heat < 0.22 &&
-            counts[d.tier] > cap * 0.8 &&
-            Math.random() < 0.006
-          ) {
-            move(d, d.tier + 1);
-          }
-        }
-      }
-
-      function draw() {
-        var t, i;
-        ctx.clearRect(0, 0, W, H);
-        var right = W - Math.max(parseFloat(getComputedStyle(root).fontSize) * 2, (W - 1180) / 2);
-        ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.textAlign = "right";
-        ctx.textBaseline = "alphabetic";
-
-        for (t = 0; t < TIERS.length; t++) {
-          var y = bandY(t);
-          ctx.strokeStyle = colour.line;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(W, y);
-          ctx.stroke();
-          ctx.fillStyle = colour.label;
-          ctx.fillText(TIERS[t].name.split("").join(" "), right, y - 9);
-        }
-
-        for (i = 0; i < dots.length; i++) {
-          var d = dots[i];
-          var tint = shade(0.42 + d.heat * 0.58);
-          if (Math.abs(d.y - d.from) > 1 && Math.abs(bandY(d.tier) - d.y) > 1.5) {
-            ctx.strokeStyle = tint;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(d.x, d.from);
-            ctx.lineTo(d.x, d.y);
-            ctx.stroke();
-          }
-          ctx.fillStyle = tint;
-          ctx.fillRect(Math.round(d.x) - 3, Math.round(d.y) - 3, 7, 7);
-        }
-      }
-
-      return { init: init, step: step, draw: draw, caption: "Fig. 1 · pages moving between tiers" };
-    }
-
-    var scene = kind === "tiers" ? tiersScene() : heatmapScene();
-    var captionEl = hero.querySelector("[data-caption]");
-    if (captionEl) captionEl.textContent = scene.caption;
+    var scene = heatmapScene();
 
     var raf = 0;
     var last = 0;
