@@ -669,6 +669,131 @@ details.more[open] summary {
   font-size: 0.72rem;
 }
 
+/* ---------- Essays (musings) ---------- */
+.essay {
+  max-width: 680px;
+  margin-inline: auto;
+  padding-block: 4.5rem 6rem;
+}
+
+.essay-head {
+  margin-bottom: 2.4rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.essay h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.essay-intro {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+}
+
+.essay-body p {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  margin-bottom: 1.35em;
+}
+
+.essay-foot {
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.rows .musing-title {
+  font-weight: 500;
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.more-link:hover {
+  color: var(--accent);
+}
+
+.more-link--rule {
+  display: flex;
+  width: 100%;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Musings feed: one tile per musing */
+.essay--wide {
+  max-width: 920px;
+}
+
+.feed {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-row {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 1.1rem;
+  align-items: baseline;
+  padding: 1.15rem 1.4rem;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-raised);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.feed-row:hover {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--bg-raised) 88%, var(--accent));
+  color: var(--ink);
+}
+
+.feed-num {
+  color: var(--ink-faint);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.feed-title {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  transition: color 0.15s ease;
+}
+
+.feed-row:hover .feed-title {
+  color: var(--accent);
+}
+
+.feed-meta {
+  display: flex;
+  gap: 1.4rem;
+  color: var(--ink-faint);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   border-top: 1px solid var(--line);
@@ -813,6 +938,29 @@ details.more[open] summary {
   .pair {
     grid-template-columns: 1fr;
     gap: 3.25rem;
+  }
+
+  .essay {
+    padding-block: 2.75rem 4rem;
+  }
+
+  .essay-body p {
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+
+  .feed-row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.35rem 0.8rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .feed-title {
+    font-size: 1.35rem;
+  }
+
+  .feed-meta {
+    grid-column: 2;
   }
 }
 
