@@ -17,9 +17,9 @@
   --heat-hot: 201, 88, 24;
   --heat-ink: 27, 28, 32;
 
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --display: var(--sans);
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --label: var(--sans);
 
   --page: 1180px;
   --gutter: 2rem;
@@ -147,10 +147,10 @@ p {
   align-items: center;
   gap: 0.7rem;
   color: var(--ink);
-  font-family: var(--mono);
-  font-size: 0.78rem;
+  font-family: var(--label);
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
@@ -191,9 +191,9 @@ p {
   position: relative;
   padding: 0.35rem 0;
   color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
+  font-family: var(--label);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -285,20 +285,20 @@ p {
 .kicker {
   margin: 0 0 1.1rem;
   color: var(--accent);
-  font-family: var(--mono);
-  font-size: 0.74rem;
+  font-family: var(--label);
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .hero h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(3.4rem, 9.2vw, 7.4rem);
-  font-weight: 400;
-  letter-spacing: -0.012em;
-  line-height: 0.92;
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 /* ---------- Layout ---------- */
@@ -360,8 +360,8 @@ p {
 .email {
   margin: 0.9rem 0 1.4rem;
   color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: 0.74rem;
+  font-family: var(--label);
+  font-size: 0.78rem;
   overflow-wrap: anywhere;
 }
 
@@ -379,9 +379,9 @@ p {
   padding: 0.68rem 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-family: var(--label);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
   text-decoration: none;
   text-transform: uppercase;
   transition: color 0.15s ease, padding 0.2s ease;
@@ -423,19 +423,20 @@ p {
 
 .section-head h2 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 2.1rem;
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .sub-head {
   margin: 2.6rem 0 0.4rem;
   color: var(--ink-faint);
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--label);
+  font-size: 0.76rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -473,11 +474,12 @@ p {
 .rows .when {
   padding-top: 0.22em;
   color: var(--ink-faint);
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
+  font-family: var(--label);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .rows .what small {
@@ -501,9 +503,9 @@ details.more summary {
   gap: 0.5rem;
   margin-top: 0.9rem;
   color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-family: var(--label);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
   list-style: none;
   text-transform: uppercase;
   cursor: pointer;
@@ -555,19 +557,19 @@ details.more[open] summary {
 .venue {
   padding-top: 0.2em;
   color: var(--accent);
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-family: var(--label);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.45;
 }
 
 .venue small {
   display: block;
   color: var(--ink-faint);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -605,8 +607,8 @@ details.more[open] summary {
   padding: 0.16rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: 99px;
-  font-family: var(--mono);
-  font-size: 0.7rem;
+  font-family: var(--label);
+  font-size: 0.74rem;
   letter-spacing: 0.04em;
   line-height: 1.5;
 }
@@ -665,8 +667,9 @@ details.more[open] summary {
   flex: none;
   padding-top: 0.2em;
   color: var(--ink-faint);
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-family: var(--label);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Essays (musings) ---------- */
@@ -684,11 +687,11 @@ details.more[open] summary {
 
 .essay h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.6vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .essay-intro {
@@ -717,9 +720,9 @@ details.more[open] summary {
   align-items: center;
   gap: 0.5rem;
   color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-family: var(--label);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -769,14 +772,17 @@ details.more[open] summary {
 
 .feed-num {
   color: var(--ink-faint);
-  font-family: var(--mono);
-  font-size: 0.78rem;
+  font-family: var(--label);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .feed-title {
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  line-height: 1.2;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   transition: color 0.15s ease;
 }
 
@@ -788,8 +794,8 @@ details.more[open] summary {
   display: flex;
   gap: 1.4rem;
   color: var(--ink-faint);
-  font-family: var(--mono);
-  font-size: 0.74rem;
+  font-family: var(--label);
+  font-size: 0.78rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
@@ -806,9 +812,9 @@ details.more[open] summary {
   gap: 1rem;
   padding-block: 1.6rem;
   color: var(--ink-faint);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-family: var(--label);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -921,7 +927,7 @@ details.more[open] summary {
   }
 
   .section-head h2 {
-    font-size: 1.8rem;
+    font-size: 1.4rem;
   }
 
   .rows li,
@@ -956,7 +962,7 @@ details.more[open] summary {
   }
 
   .feed-title {
-    font-size: 1.35rem;
+    font-size: 1.15rem;
   }
 
   .feed-meta {
